@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Những Bài Ca Đi Cùng Năm Tháng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF6E3;
+      --warm-orange: #E8703A;
+      --golden: #F0A500;
+      --deep-red: #C0392B;
+      --teal: #2E86AB;
+      --olive: #5C7A2B;
+      --dark: #1A1208;
+      --soft-brown: #7B5E3A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--dark);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== NOISE TEXTURE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 30% 60%, #FDECC8 0%, #FDF6E3 60%),
+                  radial-gradient(ellipse at 80% 20%, #FFE0B2 0%, transparent 60%);
+    }
+
+    .hero-bg-circles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-bg-circles span {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      animation: floatCircle 8s ease-in-out infinite;
+    }
+    .hero-bg-circles span:nth-child(1) { width: 500px; height: 500px; background: var(--golden); top: -150px; right: -100px; animation-delay: 0s; }
+    .hero-bg-circles span:nth-child(2) { width: 300px; height: 300px; background: var(--warm-orange); bottom: -80px; left: -80px; animation-delay: 2s; }
+    .hero-bg-circles span:nth-child(3) { width: 200px; height: 200px; background: var(--teal); top: 40%; left: 10%; animation-delay: 4s; }
+    .hero-bg-circles span:nth-child(4) { width: 150px; height: 150px; background: var(--deep-red); top: 20%; right: 20%; animation-delay: 1s; }
+
+    @keyframes floatCircle {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    .hero-badge {
+      background: var(--warm-orange);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      line-height: 1.1;
+      text-align: center;
+      color: var(--dark);
+      animation: fadeDown 0.9s 0.2s ease forwards;
+      opacity: 0;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--warm-orange);
+    }
+
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--soft-brown);
+      text-align: center;
+      max-width: 500px;
+      line-height: 1.7;
+      animation: fadeDown 1s 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-note {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      animation: fadeDown 1s 0.6s ease forwards;
+      opacity: 0;
+    }
+    .hero-note a {
+      padding: 0.75rem 2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--warm-orange);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(232,112,58,0.35);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--warm-orange);
+      border: 2px solid var(--warm-orange);
+    }
+    .hero-note a:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(232,112,58,0.3); }
+
+    /* Scroll indicator */
+    .scroll-arrow {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      opacity: 0.5;
+      font-size: 1.5rem;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+    }
+    .section-header p {
+      color: var(--soft-brown);
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--warm-orange);
+      margin: 0.8rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== SONG CARDS ===== */
+    section { padding: 5rem 1.5rem; }
+
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .song-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .song-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .song-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .card-orange::before { background: linear-gradient(90deg, var(--warm-orange), var(--golden)); }
+    .card-teal::before   { background: linear-gradient(90deg, var(--teal), #5BC8F5); }
+    .card-red::before    { background: linear-gradient(90deg, var(--deep-red), #E74C3C); }
+    .card-olive::before  { background: linear-gradient(90deg, var(--olive), #8DBF3F); }
+    .card-gold::before   { background: linear-gradient(90deg, var(--golden), #F5CB5C); }
+    .card-purple::before { background: linear-gradient(90deg, #7B2D8B, #C56BDE); }
+
+    .song-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .icon-orange { background: #FFF0E8; }
+    .icon-teal   { background: #E6F5FB; }
+    .icon-red    { background: #FDECEA; }
+    .icon-olive  { background: #EEF5E6; }
+    .icon-gold   { background: #FFF8E1; }
+    .icon-purple { background: #F5E8FB; }
+
+    .song-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+    .song-card .author {
+      font-size: 0.82rem;
+      color: var(--soft-brown);
+      margin-bottom: 0.8rem;
+    }
+    .song-card p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.6;
+    }
+    .song-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tag-orange { background: #FFF0E8; color: var(--warm-orange); }
+    .tag-teal   { background: #E6F5FB; color: var(--teal); }
+    .tag-red    { background: #FDECEA; color: var(--deep-red); }
+    .tag-olive  { background: #EEF5E6; color: var(--olive); }
+    .tag-gold   { background: #FFF8E1; color: #B8860B; }
+    .tag-purple { background: #F5E8FB; color: #7B2D8B; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .song-card:nth-child(1) { animation-delay: 0.05s; }
+    .song-card:nth-child(2) { animation-delay: 0.1s; }
+    .song-card:nth-child(3) { animation-delay: 0.15s; }
+    .song-card:nth-child(4) { animation-delay: 0.2s; }
+    .song-card:nth-child(5) { animation-delay: 0.25s; }
+    .song-card:nth-child(6) { animation-delay: 0.3s; }
+
+    /* ===== SEARCH ===== */
+    .search-wrap {
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 1rem 1.2rem 1rem 3.2rem;
+      border: 2px solid #E8D9C0;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      background: #fff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--dark);
+      transition: border 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--warm-orange); box-shadow: 0 0 0 4px rgba(232,112,58,0.12); }
+    .search-icon {
+      position: absolute;
+      left: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      opacity: 0.5;
+    }
+
+    /* ===== QUOTE BAND ===== */
+    .quote-band {
+      background: linear-gradient(135deg, var(--warm-orange) 0%, var(--golden) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .quote-band blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .quote-band cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-style: normal;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ===== ERA TIMELINE ===== */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 30px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--warm-orange), var(--golden));
+      border-radius: 2px;
+    }
+    .tl-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+    .tl-dot {
+      flex-shrink: 0;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+    .dot-orange { background: var(--warm-orange); }
+    .dot-teal   { background: var(--teal); }
+    .dot-red    { background: var(--deep-red); }
+    .dot-olive  { background: var(--olive); }
+
+    .tl-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.06);
+      flex: 1;
+    }
+    .tl-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+    .tl-content p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--golden); }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(253,246,227,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    .nav-logo span { color: var(--warm-orange); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--soft-brown); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--warm-orange); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .timeline::before { left: 24px; }
+      .tl-dot { width: 50px; height: 50px; font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🎵 <span>Nhạc Xưa</span></div>
+    <ul class="nav-links">
+      <li><a href="#songs">Bài Hát</a></li>
+      <li><a href="#era">Thời Đại</a></li>
+      <li><a href="#about">Giới Thiệu</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="hero-bg-circles">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-badge">🎶 Âm nhạc Việt Nam muôn đời</div>
+    <h1>Những Bài Ca<br/><em>Đi Cùng Năm Tháng</em></h1>
+    <p class="hero-sub">
+      Những giai điệu bất hủ, vượt qua thời gian và thế hệ — 
+      là ký ức, là tình yêu, là cả một thời tuổi trẻ không thể nào quên.
+    </p>
+    <div class="hero-note">
+      <a href="#songs" class="btn-primary">Khám Phá Bài Hát</a>
+      <a href="#era" class="btn-secondary">Theo Thời Đại</a>
+    </div>
+    <div class="scroll-arrow">↓</div>
+  </section>
+
+  <!-- SEARCH + SONGS -->
+  <section id="songs" style="background: #F9F2E4;">
+    <div class="section-header">
+      <h2>Kho Tàng Nhạc Xưa</h2>
+      <div class="divider"></div>
+      <p>Những bài hát sống mãi trong lòng người Việt</p>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Tìm bài hát, tác giả..." oninput="filterSongs()" />
+    </div>
+
+    <div class="songs-grid" id="songsGrid">
+
+      <div class="song-card card-orange" data-name="Diễm Xưa Trịnh Công Sơn">
+        <div class="song-icon icon-orange">🌺</div>
+        <h3>Diễm Xưa</h3>
+        <div class="author">✍️ Trịnh Công Sơn</div>
+        <p>Mưa vẫn mưa bay trên tầng tháp cổ — giai điệu buồn da diết gắn liền với hình bóng người con gái Huế mộng mơ.</p>
+        <span class="song-tag tag-orange">Tình Ca</span>
+      </div>
+
+      <div class="song-card card-teal" data-name="Bài Không Tên Số 2 Vũ Thành An">
+        <div class="song-icon icon-teal">🕊️</div>
+        <h3>Bài Không Tên Số 2</h3>
+        <div class="author">✍️ Vũ Thành An</div>
+        <p>Thôi thì thôi nhé, có ngần ấy thôi — những câu thơ nhạc khắc sâu vào ký ức nhiều thế hệ người yêu nhạc.</p>
+        <span class="song-tag tag-teal">Trữ Tình</span>
+      </div>
+
+      <div class="song-card card-red" data-name="Hà Nội Mùa Vắng Những Cơn Mưa Trương Quý Hải">
+        <div class="song-icon icon-red">🍂</div>
+        <h3>Hà Nội Mùa Vắng Những Cơn Mưa</h3>
+        <div class="author">✍️ Trương Quý Hải</div>
+        <p>Hà Nội mùa này vắng những cơn mưa — bức tranh thu Hà Nội dịu dàng và nỗi nhớ thương da diết.</p>
+        <span class="song-tag tag-red">Quê Hương</span>
+      </div>
+
+      <div class="song-card card-olive" data-name="Mùa Thu Lá Bay Từ Công Phụng">
+        <div class="song-icon icon-olive">🍃</div>
+        <h3>Mùa Thu Lá Bay</h3>
+        <div class="author">✍️ Từ Công Phụng</div>
+        <p>Mùa thu đến lá bay đầy — những giai điệu thơ mộng, lắng đọng về mùa thu và những cuộc tình đẹp như giấc mơ.</p>
+        <span class="song-tag tag-olive">Mùa Thu</span>
+      </div>
+
+      <div class="song-card card-gold" data-name="Như Cánh Vạc Bay Trịnh Công Sơn">
+        <div class="song-icon icon-gold">✨</div>
+        <h3>Như Cánh Vạc Bay</h3>
+        <div class="author">✍️ Trịnh Công Sơn</div>
+        <p>Tiếng hát Khánh Ly bay lượn như cánh vạc — giai điệu triết học mang đậm hồn Trịnh, sâu lắng và mênh mông.</p>
+        <span class="song-tag tag-gold">Triết Lý</span>
+      </div>
+
+      <div class="song-card card-purple" data-name="Ngậm Ngùi Phạm Duy">
+        <div class="song-icon icon-purple">🌸</div>
+        <h3>Ngậm Ngùi</h3>
+        <div class="author">✍️ Phạm Duy (thơ Huy Cận)</div>
+        <p>Nắng chia nửa bãi chiều rồi — nhạc phổ từ thơ Huy Cận, trở thành bất hủ với vẻ đẹp cổ điển và nỗi buồn thanh khiết.</p>
+        <span class="song-tag tag-purple">Thơ Nhạc</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <div class="quote-band">
+    <blockquote>
+      "Âm nhạc là ngôn ngữ của trái tim — nơi ký ức trở về và tâm hồn được chữa lành."
+      <cite>— Trịnh Công Sơn</cite>
+    </blockquote>
+  </div>
+
+  <!-- ERA TIMELINE -->
+  <section id="era">
+    <div class="section-header">
+      <h2>Hành Trình Qua Thời Đại</h2>
+      <div class="divider"></div>
+      <p>Âm nhạc Việt Nam phát triển qua từng chặng lịch sử</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot dot-orange">1930s<br/>1950s</div>
+        <div class="tl-content">
+          <h3>🎼 Tân Nhạc Ra Đời</h3>
+          <p>Nền tân nhạc Việt Nam hình thành với các tên tuổi đầu tiên như Văn Cao, Đặng Thế Phong, Lê Thương. Những giai điệu đầu tiên mang âm hưởng phương Tây hòa quyện với hồn dân tộc.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot dot-teal">1960s<br/>1970s</div>
+        <div class="tl-content">
+          <h3>🌺 Thời Hoàng Kim Nhạc Vàng</h3>
+          <p>Giai đoạn rực rỡ với Trịnh Công Sơn, Từ Công Phụng, Vũ Thành An, Phạm Duy. Những bài tình ca bất hủ ra đời, gắn với giọng hát Khánh Ly, Lệ Thu, Thái Thanh.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot dot-red">1975<br/>1990s</div>
+        <div class="tl-content">
+          <h3>🕊️ Nhạc Đỏ & Nhạc Cách Mạng</h3>
+          <p>Những bài ca về tình yêu đất nước, quê hương được lan tỏa rộng rãi. Các nhạc sĩ như Văn Cao, Hoàng Việt để lại nhiều tác phẩm trường tồn với thời gian.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot dot-olive">2000s<br/>Nay</div>
+        <div class="tl-content">
+          <h3>🎵 Nhạc Xưa Sống Lại</h3>
+          <p>Thế hệ trẻ khám phá lại kho tàng âm nhạc cũ qua các phiên bản cover, live show đặc biệt. Những giai điệu năm xưa tiếp tục chạm đến trái tim nhiều thế hệ người Việt.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Trang được tạo để tôn vinh <strong>Những Bài Ca Đi Cùng Năm Tháng</strong> — di sản âm nhạc Việt Nam 🎶</p>
+    <p style="margin-top:0.5rem;">Âm nhạc sống mãi — Ký ức không phai</p>
+  </footer>
+
+  <script>
+    function filterSongs() {
+      const val = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.song-card').forEach(card => {
+        const text = card.getAttribute('data-name').toLowerCase();
+        card.style.display = text.includes(val) ? 'block' : 'none';
+      });
+    }
+
+    // Intersection observer for animate-on-scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.style.opacity = '1';
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.tl-item').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-20px)';
+      el.style.transition = `opacity 0.5s ${i * 0.12}s ease, transform 0.5s ${i * 0.12}s ease`;
+      observer.observe(el);
+    });
+    document.querySelectorAll('.tl-item').forEach(el => {
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateX(0)';
+        }
+      }, { threshold: 0.2 });
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
